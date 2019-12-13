@@ -1,6 +1,6 @@
 Build process is same both for Windows & Linux.\
-VPF relies on FFmpeg for bitstream (de)muxing, Video Codec SDK for multimedia features and CUDA for processing.\
-Make sure you have latest supported video driver & CUDA SDK installed on your machine.
+VPF relies on FFmpeg for bitstream (de)muxing, Video Codec SDK for multimedia features and CUDA for processing on GPU.\
+Make sure you have latest supported video driver & CUDA SDK 10.1 installed on your machine.
 
 Build procedure consists of these steps:
 1. Download Video Codec SDK from https://developer.nvidia.com/nvidia-video-codec-sdk

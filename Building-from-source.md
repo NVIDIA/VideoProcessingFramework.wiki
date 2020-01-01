@@ -31,7 +31,7 @@ Then generate Visual Studio project with CMake: \
 
 ### Build procedure details for Linux users:
 
-1. Install latest Nvidia video driver and CUDA SDK 10
+1. Install latest Nvidia video driver and CUDA SDK.
 
 2. If you wish to build FFMpeg from sources, clone https://github.com/FFmpeg/FFmpeg.git into e. g. \
 `/home/user/GitHub/ffmpeg` \

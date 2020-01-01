@@ -3,7 +3,7 @@ VPF relies on FFmpeg for bitstream demuxing, Video Codec SDK for multimedia feat
 Make sure you have latest Nvidia video driver & CUDA SDK installed on your machine.
 
 ### Build procedure details for Windows users:
-1. Install latest Nvidia video driver and CUDA SDK 10
+1. Install latest Nvidia video driver and CUDA SDK.
 
 2. Download Zeranoe FFMpeg build from https://ffmpeg.zeranoe.com/builds/ \
 Get Windows 64-bit builds for both Shared and Dev linkage. \

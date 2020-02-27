@@ -33,15 +33,48 @@ Then generate Visual Studio project with CMake: \
 
 1. Install latest Nvidia video driver and CUDA SDK.
 
-2. If you wish to build FFMpeg from sources, clone https://github.com/FFmpeg/FFmpeg.git into e. g. \
-`/home/user/GitHub/ffmpeg` \
-If you wish to keep multiple FFMpeg versions across your machine, launch configure script with install prefix option: \
-`cd /home/user/GitHub/ffmpeg` \
-`mkdir -p build_release` \
-`./configure --prefix=$(pwd)/build_release` \
-Follow the `--prefix` option with rest configure keys \
-`make -j -s && make install` \
+2. If you wish to build FFMpeg from sources, clone https://github.com/FFmpeg/FFmpeg.git into e. g. 
+```bash
+/home/user/GitHub/ffmpeg
+``` 
+
+If you wish to keep multiple FFMpeg versions across your machine, launch configure script with install prefix option: 
+```bash
+cd /home/user/GitHub/ffmpeg
+mkdir -p build_release
+./configure --prefix=$(pwd)/build_release
+make -j -s && make install
+```
 
 3. VPF user CMake `find_library` to locate ffmpeg which searches default paths (such as e. g. /usr/lib) first and user-provided path second. Make sure you link VPF against desired ffmpeg version.
 
-4. The rest of build procedure is similar to that for Windows.
+4. The rest of build procedure is similar to that for Windows:
+```bash
+# Path to particular Video Codec SDK release root directory
+export PATH_TO_SDK=/home/user/Video_Codec_SDK
+
+# Here it points to the ffmpeg compiled from sources.
+# Don't need it if ffmpeg is installed via packet manager.
+export PATH_TO_FFMPEG=/home/user/GitHub/ffmpeg/build_release
+
+cd /home/user/GitHub/VideoProcessingFramework
+export INSTALL_PREFIX=$(pwd)/install
+
+mkdir -p install
+mkdir -p build
+cd build
+
+cmake .. \
+  -DFFMPEG_DIR:PATH="$PATH_TO_FFMPEG" \
+  -DVIDEO_CODEC_SDK_DIR:PATH="$PATH_TO_SDK" \
+  -DGENERATE_PYTHON_BINDINGS:BOOL="1" \
+  -DCMAKE_INSTALL_PREFIX:PATH="$INSTALL_PREFIX"
+
+make -j -s && make install
+
+# Now launch a sample to check if it works fine:
+cd $INSTALL_PREFIX/bin
+export LD_LIBRARY_PATH=$PATH_TO_FFMPEG/lib:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=$(pwd):$LD_LIBRARY_PATH
+python3 ./SampleDecode.py
+```

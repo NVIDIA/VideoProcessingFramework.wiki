@@ -18,10 +18,17 @@ Recommended version is Python 3.7
 
 5. Clone VPF into e. g. c:\GitHub\VideoProcessingFramework\
 Then generate Visual Studio project with CMake: \
-`cd c:\GitHub\VideoProcessingFramework\`\
-`mkdir build`\
-`cd build`\
-`cmake .. -G"Visual Studio 15 2017 Win64" -DFFMPEG_DIR:PATH="C:/Install/ffmpeg-20191224-287620f-win64-dev" -DVIDEO_CODEC_SDK_DIR:PATH="C:/Install/Video_Codec_SDK_9.1.23" -DGENERATE_PYTHON_BINDINGS:BOOL="1" -DCMAKE_INSTALL_PREFIX:PATH="C:/GitHub/VideoProcessingFramework"`
+```
+cd c:\GitHub\VideoProcessingFramework\
+mkdir build
+cd build
+cmake .. ^
+  -G"Visual Studio 15 2017 Win64" ^
+  -DFFMPEG_DIR:PATH="C:/Install/ffmpeg-20191224-287620f-win64-dev" ^
+  -DVIDEO_CODEC_SDK_DIR:PATH="C:/Install/Video_Codec_SDK_9.1.23" ^
+  -DGENERATE_PYTHON_BINDINGS:BOOL="1" ^
+  -DCMAKE_INSTALL_PREFIX:PATH="C:/GitHub/VideoProcessingFramework"
+```
 
 6. Open Visual Studio project & build the INSTALL target
 

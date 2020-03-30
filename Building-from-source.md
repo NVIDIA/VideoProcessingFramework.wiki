@@ -49,7 +49,10 @@ If you wish to keep multiple FFMpeg versions across your machine, launch configu
 ```bash
 cd /home/user/GitHub/ffmpeg
 mkdir -p build_release
-./configure --prefix=$(pwd)/build_release
+./configure \
+  --disable-static \
+  --enable-shared \
+  --prefix=$(pwd)/build_release
 make -j -s && make install
 ```
 

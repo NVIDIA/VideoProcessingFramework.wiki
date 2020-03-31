@@ -1,6 +1,7 @@
 ## Build process is same both for Windows & Linux.
 VPF relies on FFmpeg for bitstream demuxing, Video Codec SDK for multimedia features and CUDA for processing on GPU.\
-Make sure you have latest Nvidia video driver & CUDA SDK installed on your machine.
+Make sure you have latest Nvidia video driver & CUDA SDK installed on your machine. \
+Anaconda Python 3.7 is preferred if you're planning to use Pytorch bindings.
 
 ### Build procedure details for Windows users:
 1. Install latest Nvidia video driver and CUDA SDK.
@@ -13,12 +14,12 @@ Unzip Shared package e. g. to C:\Install\ffmpeg-20191224-287620f-win64-shared
 3. Download Nvidia Video Codec SDK from https://developer.nvidia.com/nvidia-video-codec-sdk \
 Unzip package e. g. to C:\Install\Video_Codec_SDK_9.1.23
 
-4. Install Python for Windows. \
+4. Install Python for Windows (Anaconda recommended if you're going to use Pytorch bindings). \
 Recommended version is Python 3.7
 
 5. Clone VPF into e. g. c:\GitHub\VideoProcessingFramework\
 Then generate Visual Studio project with CMake: \
-```
+```cmd
 cd c:\GitHub\VideoProcessingFramework\
 mkdir build
 cd build
@@ -32,7 +33,7 @@ cmake .. ^
 
 6. Open Visual Studio project & build the INSTALL target
 
-7. Add path to FFMpeg dlls from Shared package to PATH or copy them to install folder
+7. Add path to FFMpeg DLLs from Shared package to PATH or copy them to install folder
 
 8. Run one of the Samples to check that build is fine
 
@@ -40,50 +41,55 @@ cmake .. ^
 
 1. Install latest Nvidia video driver and CUDA SDK.
 
-2. If you wish to build FFMpeg from sources, clone https://github.com/FFmpeg/FFmpeg.git into e. g. 
+2. If you wish to build FFMpeg from sources, follow these steps:
 ```bash
-/home/user/GitHub/ffmpeg
-``` 
+cd ~/Git
+git clone https://github.com/FFmpeg/FFmpeg.git
+cd FFmpeg
 
-If you wish to keep multiple FFMpeg versions across your machine, launch configure script with install prefix option: 
-```bash
-cd /home/user/GitHub/ffmpeg
-mkdir -p build_release
+mkdir -p $(pwd)/build_x64_release_shared 
 ./configure \
-  --disable-static \
-  --enable-shared \
-  --prefix=$(pwd)/build_release
+ --prefix=$(pwd)/build_x64_release_shared \
+ --disable-static \
+ --disable-stripping \
+ --disable-doc \
+ --enable-shared
+ 
 make -j -s && make install
 ```
-
 3. VPF user CMake `find_library` to locate ffmpeg which searches default paths (such as e. g. /usr/lib) first and user-provided path second. Make sure you link VPF against desired ffmpeg version.
 
-4. The rest of build procedure is similar to that for Windows:
+4. The rest of build procedure is similar to that for Windows.\
+If multiple Python versions are installed across the system, it's better to set `PYTHON_LIBRARY` CMake variable by hand.
+
 ```bash
-# Path to particular Video Codec SDK release root directory
-export PATH_TO_SDK=/home/user/Video_Codec_SDK
+# Export paths to Video Codec SDK and FFMpeg
+export PATH_TO_SDK=~/Video_Codec_SDK_9.1.23
+export PATH_TO_FFMPEG=~/Git/FFmpeg/build_x64_release_shared
 
-# Here it points to the ffmpeg compiled from sources.
-# Don't need it if ffmpeg is installed via packet manager.
-export PATH_TO_FFMPEG=/home/user/GitHub/ffmpeg/build_release
+# Clone repo and start building process
+cd ~/Git
+git clone https://github.com/NVIDIA/VideoProcessingFramework.git
 
-cd /home/user/GitHub/VideoProcessingFramework
+# Export path to CUDA compiler (you may need this sometimes if you install drivers from Nvidia site):
+export CUDACXX=/usr/local/cuda/bin/nvcc
+
+# Now the build itself
+cd VideoProcessingFramework
 export INSTALL_PREFIX=$(pwd)/install
-
 mkdir -p install
 mkdir -p build
 cd build
-
 cmake .. \
   -DFFMPEG_DIR:PATH="$PATH_TO_FFMPEG" \
   -DVIDEO_CODEC_SDK_DIR:PATH="$PATH_TO_SDK" \
   -DGENERATE_PYTHON_BINDINGS:BOOL="1" \
+  -DPYTHON_LIBRARY=/home/user/anaconda3/lib/libpython3.7m.so \
   -DCMAKE_INSTALL_PREFIX:PATH="$INSTALL_PREFIX"
+make && make install
 
-make -j -s && make install
-
-# Now launch a sample to check if it works fine:
-cd $INSTALL_PREFIX/bin
+# Launch samples
+cd ~/Git/VideoProcessingFramework/install/bin
 export LD_LIBRARY_PATH=$PATH_TO_FFMPEG/lib:$LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=$(pwd):$LD_LIBRARY_PATH
 python3 ./SampleDecode.py

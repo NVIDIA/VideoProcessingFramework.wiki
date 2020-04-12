@@ -87,8 +87,21 @@ cmake .. \
   -DPYTHON_LIBRARY=/home/user/anaconda3/lib/libpython3.7m.so \
   -DCMAKE_INSTALL_PREFIX:PATH="$INSTALL_PREFIX"
 make && make install
+```
 
-# Launch samples
+Check that CUDA and Video Codec SDK libraries are loaded from system path.\
+Otherwise `cuInit()` or `cuvidCtxLockCreate()` may return weird error codes.\
+Your PyNvCodec module may have different name but it's placed inside the install folder:
+```bash
+ldd PyNvCodec.cpython-37m-x86_64-linux-gnu.so
+
+#You shall see that it loads CUDA and Video Codec SDK from e. g.
+/usr/lib64/libcuda.so
+/usr/lib64/libnvcuvid.so
+```
+
+Launch one of samples
+```bash
 cd ~/Git/VideoProcessingFramework/install/bin
 export LD_LIBRARY_PATH=$PATH_TO_FFMPEG/lib:$LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=$(pwd):$LD_LIBRARY_PATH

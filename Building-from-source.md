@@ -89,7 +89,7 @@ cmake .. \
 make && make install
 ```
 
-Check that CUDA and Video Codec SDK libraries are loaded from system path.\
+Check that CUDA and Video Codec SDK libraries are loaded from those directories, where they were put by driver installer.\
 Otherwise `cuInit()` or `cuvidCtxLockCreate()` may return weird error codes.\
 Your PyNvCodec module may have different name but it's placed inside the install folder:
 ```bash

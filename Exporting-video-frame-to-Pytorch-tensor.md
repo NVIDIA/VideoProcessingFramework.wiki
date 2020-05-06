@@ -1,6 +1,11 @@
 VPF supports on-GPU export between video frames and Pytorch tensors:
 ```python
-    nvDec = nvc.PyNvDecoder(encFile, gpuID)
+    import PyNvCodec as nvc
+    import PytorchNvCodec as pnvc
+
+    gpuID = 0
+
+    nvDec = nvc.PyNvDecoder('path_to_video_file', gpuID)
     to_rgb = nvc.PySurfaceConverter(nvDec.Width(), nvDec.Height(), nvc.PixelFormat.NV12, nvc.PixelFormat.RGB, gpuID)
     to_planar = nvc.PySurfaceConverter(nvDec.Width(), nvDec.Height(), nvc.PixelFormat.RGB, nvc.PixelFormat.RGB_PLANAR, gpuID)
 
@@ -11,7 +16,7 @@ VPF supports on-GPU export between video frames and Pytorch tensors:
             break
 
         # Convert to RGB interleaved;
-        rgb_byte = to_rgb.Execute(nv12_smaller)
+        rgb_byte = to_rgb.Execute(rawSurface)
 
         # Convert to RGB planar because that's what to_tensor + normalize are doing;
         rgb_planar = to_planar.Execute(rgb_byte)

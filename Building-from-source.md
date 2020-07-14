@@ -18,6 +18,9 @@ Unzip package e. g. to C:\Install\Video_Codec_SDK_9.1.23
 Recommended version is Python 3.7
 
 5. Clone VPF into e. g. c:\GitHub\VideoProcessingFramework\
+
+If you want to generate Pytorch extension, set up corresponding CMake value `GENERATE_PYTORCH_EXTENSION`
+
 Then generate Visual Studio project with CMake: \
 ```cmd
 cd c:\GitHub\VideoProcessingFramework\
@@ -28,6 +31,7 @@ cmake .. ^
   -DFFMPEG_DIR:PATH="C:/Install/ffmpeg-20191224-287620f-win64-dev" ^
   -DVIDEO_CODEC_SDK_DIR:PATH="C:/Install/Video_Codec_SDK_9.1.23" ^
   -DGENERATE_PYTHON_BINDINGS:BOOL="1" ^
+  -DGENERATE_PYTORCH_EXTENSION:BOOL="1" ^
   -DCMAKE_INSTALL_PREFIX:PATH="C:/GitHub/VideoProcessingFramework"
 ```
 
@@ -80,10 +84,13 @@ export INSTALL_PREFIX=$(pwd)/install
 mkdir -p install
 mkdir -p build
 cd build
+
+# If you want to generate Pytorch extension, set up corresponding CMake value GENERATE_PYTORCH_EXTENSION
 cmake .. \
   -DFFMPEG_DIR:PATH="$PATH_TO_FFMPEG" \
   -DVIDEO_CODEC_SDK_DIR:PATH="$PATH_TO_SDK" \
   -DGENERATE_PYTHON_BINDINGS:BOOL="1" \
+  -DGENERATE_PYTORCH_EXTENSION:BOOL="1" \
   -DPYTHON_LIBRARY=/home/user/anaconda3/lib/libpython3.7m.so \
   -DCMAKE_INSTALL_PREFIX:PATH="$INSTALL_PREFIX"
 make && make install

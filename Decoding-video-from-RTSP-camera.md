@@ -1,5 +1,5 @@
 If you struggle to get video frames from RTSP camera with built-in demuxer you may try to use external one.\
-VPF is written in such a way that `PyNvDecoder` may accepts Annex.B elementary bitstream video data.
+VPF is written in such a way that `PyNvDecoder` may accept Annex.B elementary bitstream video data.
 
 Below is the code snippet which illustrates how to use `python-ffmpeg` module in conjunction with VPF:
 ```python

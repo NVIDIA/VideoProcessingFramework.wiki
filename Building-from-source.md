@@ -1,7 +1,6 @@
 ## Build process is same both for Windows & Linux.
 VPF relies on FFmpeg for bitstream demuxing, Video Codec SDK for multimedia features and CUDA for processing on GPU.\
 Make sure you have latest Nvidia video driver & CUDA SDK installed on your machine. \
-Anaconda Python 3.7 is preferred if you're planning to use Pytorch bindings.
 
 ### Build procedure details for Windows users:
 1. Install latest Nvidia video driver and CUDA SDK.
@@ -14,8 +13,7 @@ Unzip Shared package e. g. to C:\Install\ffmpeg-20191224-287620f-win64-shared
 3. Download Nvidia Video Codec SDK from https://developer.nvidia.com/nvidia-video-codec-sdk \
 Unzip package e. g. to C:\Install\Video_Codec_SDK_9.1.23
 
-4. Install Python for Windows (Anaconda recommended if you're going to use Pytorch bindings). \
-Recommended version is Python 3.7
+4. Install Python for Windows. \
 
 5. Clone VPF into e. g. c:\GitHub\VideoProcessingFramework\
 
@@ -91,7 +89,6 @@ cmake .. \
   -DVIDEO_CODEC_SDK_DIR:PATH="$PATH_TO_SDK" \
   -DGENERATE_PYTHON_BINDINGS:BOOL="1" \
   -DGENERATE_PYTORCH_EXTENSION:BOOL="1" \
-  -DPYTHON_LIBRARY=/home/user/anaconda3/lib/libpython3.7m.so \
   -DCMAKE_INSTALL_PREFIX:PATH="$INSTALL_PREFIX"
 make && make install
 ```

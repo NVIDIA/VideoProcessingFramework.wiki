@@ -5,10 +5,7 @@ Make sure you have latest Nvidia video driver & CUDA SDK installed on your machi
 ### Build procedure details for Windows users:
 1. Install latest Nvidia video driver and CUDA SDK.
 
-2. Download Zeranoe FFMpeg build from https://ffmpeg.zeranoe.com/builds/ \
-Get Windows 64-bit builds for both Shared and Dev linkage. \
-Unzip Dev package e. g. to C:\Install\ffmpeg-20191224-287620f-win64-dev\
-Unzip Shared package e. g. to C:\Install\ffmpeg-20191224-287620f-win64-shared
+2. Download any suitable FFMpeg build or build it from source.
 
 3. Download Nvidia Video Codec SDK from https://developer.nvidia.com/nvidia-video-codec-sdk \
 Unzip package e. g. to C:\Install\Video_Codec_SDK_9.1.23

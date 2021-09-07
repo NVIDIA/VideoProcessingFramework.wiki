@@ -5,7 +5,7 @@ Make sure you have latest Nvidia video driver & CUDA SDK installed on your machi
 ### Build procedure details for Windows users:
 1. Install latest Nvidia video driver and CUDA SDK.
 
-2. Download any suitable FFMpeg build or build it from source.
+2. Download any suitable FFMpeg build or build it from source. Some FFMpeg binary releases may be found at https://github.com/BtbN/FFmpeg-Builds/releases.
 
 3. Download Nvidia Video Codec SDK from https://developer.nvidia.com/nvidia-video-codec-sdk \
 Unzip package e. g. to C:\Install\Video_Codec_SDK_9.1.23

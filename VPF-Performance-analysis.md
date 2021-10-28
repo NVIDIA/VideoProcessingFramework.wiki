@@ -62,7 +62,8 @@ And repeat analysis one more time:
 
 ![`nvidia-smi dmon` output after DtoH memcpy is eliminated](https://user-images.githubusercontent.com/45193474/139244275-50dfaca2-9eb0-40b5-991c-274643aec4db.png)
 
-We see a decline in CUDA cores load and slightly more stable Nvdec usage which is stable at 33%. It doesn't go any higher than this simply because our Quadro RTX 3000 GPU has 3 Nvdec units, hence a single video stream can only occupy 1/3 of it's decoding capacity which is ~33%.\
+We see a decline in CUDA cores load and slightly more stable Nvdec usage which is stable at 33%. It doesn't go any higher than this simply because our Quadro RTX 3000 GPU has 3 Nvdec units, hence a single video stream can only occupy 1/3 of it's decoding capacity which is ~33%.
+
 Now our modified `SampleDemuxDecode.py` script is clearly limited by Nvdec performance and can't be further optimized.
 
 _More content to be added soon._

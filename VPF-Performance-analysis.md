@@ -43,12 +43,12 @@ Let's check what's happening in our `SampleDemuxDecode.py` code:
             bits = bytearray(rawFrame)
             decFile.write(bits)
 ```
-We can easily see that decoded surfaces are copied from vRAM to RAM and later saved on disk:
+We can easily see that decoded surfaces are copied from vRAM to RAM and later saved on disk.
+Let's comment out portion of the code which dumps the frames to disk and see the `nvidia-smi dmon` output again:
 ```python
             #bits = bytearray(rawFrame)
             #decFile.write(bits)
 ```
-Let's comment out portion of the code which dumps the frames to disk and see the `nvidia-smi dmon` output again:
 
 ![`nvidia-smi dmon` output after frames aren no longer stored on disk](https://user-images.githubusercontent.com/45193474/139243424-648946eb-ec77-4f57-857a-e795d301cf01.png)
 

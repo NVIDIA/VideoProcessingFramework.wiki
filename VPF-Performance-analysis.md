@@ -75,3 +75,7 @@ VPF supports Nvidia NVTX library which allows to add custom markers seen at appl
 See below how to collect timeline for `SampleDemuxDecode.py`:\
 Make sure you opt-in "Collect CUDA trace" and "Collect NVTX trace" options.
 ![Setting up Nsight Systems for SampleDemuxDecode.py profiling](https://user-images.githubusercontent.com/45193474/139416711-7b9f3a5a-e671-475e-a2c8-b8a2223aa1ba.png)
+
+As you're done collecting profiling samples, you can see the application timeline:
+
+![Application timeline](https://user-images.githubusercontent.com/45193474/139426977-4aa8bc5d-dbed-40e5-9b05-739182a6a1ce.png)

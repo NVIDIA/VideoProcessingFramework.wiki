@@ -65,5 +65,13 @@ And repeat analysis one more time:
 We see a decline in CUDA cores load and slightly more stable Nvdec usage which is stable at 33%. It doesn't go any higher than this simply because our Quadro RTX 3000 GPU has 3 Nvdec units, hence a single video stream can only occupy 1/3 of it's decoding capacity which is ~33%.
 
 Now our modified `SampleDemuxDecode.py` script is clearly limited by Nvdec performance and can't be further optimized.
+### Nsight Systems
 
-_More content to be added soon._
+Nsight Systems is an application profiler utility which is shipped alongside CUDA SDK. It supports both GUI and CLI mode.
+Because Python interpreter is an application itself, it loads `PyNvCodec` module the similar way other applications load shared libraries.
+
+VPF supports Nvidia NVTX library which allows to add custom markers seen at application timeline within Nsight Systems. To enable this, opt-in `USE_NVTX` option when configurin VPF with CMake.
+
+See below how to collect timeline for `SampleDemuxDecode.py`:\
+Make sure you opt-in "Collect CUDA trace" and "Collect NVTX trace" options.
+![Setting up Nsight Systems for SampleDemuxDecode.py profiling](https://user-images.githubusercontent.com/45193474/139416711-7b9f3a5a-e671-475e-a2c8-b8a2223aa1ba.png)

@@ -124,3 +124,10 @@ As you see, information about frame PTS (presentation timestamp) is baked into N
 So you can get exact info about when frames are submitted to decoding and ready for display. Please note that NVTX markers are drawn to scale according to their duration, hence these two markers are tiny.
 
 E. g. let's see when first frame is submitted in our `SampleDemuxDecode.py` script:
+![First frame submitted to decoder](https://user-images.githubusercontent.com/45193474/139455097-a63118e8-f7d3-4977-9e25-de915b181fc2.png)
+
+It happens around 1.21388s after the program started. Now let's find when first frame was ready for display:
+![First frame submitted is ready for display](https://user-images.githubusercontent.com/45193474/139455723-8ff9dc30-7b6d-4f55-aa82-8dd3b9791134.png)
+
+First frame submitted to decoding is ready for display around 1.23212s. So the latency is 1.23212-1.21388)=0.01824s.
+Please note that input file has B frames, so the decoding time will vary. It also depends on resolution, GOP structure, decoder settings and many more parameters, so this example is not intended to be used as performance benchmark.

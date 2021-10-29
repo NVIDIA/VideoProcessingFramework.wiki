@@ -1,9 +1,9 @@
-### Basic idea
+## Basic idea
 VPF provides Python bindings to HW-accelerated video processing features such as decoding / encoding and some CUDA-accelerated features like color conversion.\
 How do you know your Python video processing program shows optimal performance of not? By using performance profiling and measurement tools.\
 You may think of VPF as just another CUDA and Video Codec SDK C++ library, so all existing CUDA tools apply to VPF as well.
 
-### nvidia-smi
+## nvidia-smi
 Small yet extremely useful CLI tool which shows a whole lot of information such as Nvdec / Nvenc / CUDA cores load level, GPU clocks and many more. Run this utility in parallel with your program to see what HW components are used.
 
 Let's run it to get information about the HW, CUDA version and many more:
@@ -65,7 +65,7 @@ And repeat analysis one more time:
 We see a decline in CUDA cores load and slightly more stable Nvdec usage which is stable at 33%. It doesn't go any higher than this simply because our Quadro RTX 3000 GPU has 3 Nvdec units, hence a single video stream can only occupy 1/3 of it's decoding capacity which is ~33%.
 
 Now our modified `SampleDemuxDecode.py` script is clearly limited by Nvdec performance and can't be further optimized.
-### Nsight Systems
+## Nsight Systems
 
 Nsight Systems is an application profiler utility which is shipped alongside CUDA SDK. It supports both GUI and CLI mode.
 Because Python interpreter is an application itself, it loads `PyNvCodec` module the similar way other applications load shared libraries.

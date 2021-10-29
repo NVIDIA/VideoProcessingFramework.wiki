@@ -85,4 +85,42 @@ Let's take a closer look:
 ![Nsight Systems application timeline - closeup](https://user-images.githubusercontent.com/45193474/139436566-323c2ae7-f1ea-4048-aa55-b4fd9d56705d.png)
 
 You can see fragment of timeline which shows frame demux, decode, NV12 > YUV420 color conversion and DtoH CUDA memcpy.\
-Please note that demuxing is done completely on CPU yet it's shown in application timeline. Same way you can add or modify any of NVTX markers, e. g. add frame PoC to the marker name to measure the latency between frame being submitted to decoder and moment it's ready for display.
+Please note that demuxing is done completely on CPU yet it's shown in application timeline. 
+
+### Actual decoding latency
+
+There are 2 more NVTX makers in `Task` which decodes frames: one marker is issued when frame is kicked-off for decoding:
+```cpp
+  try {
+    {
+      /* Do this in separate scope because we don't want to measure
+       * DecodeLockSurface() function run time;
+       */
+      stringstream ss;
+      ss << "Start decode for frame with pts " << timestamp;
+      NvtxMark decode_k_off(ss.str().c_str());
+    }
+
+
+    isSurfaceReturned =
+        decoder.DecodeLockSurface(pEncFrame, timestamp, dec_ctx);
+    pImpl->didDecode = true;
+  } catch (exception& e) {
+    cerr << e.what() << endl;
+    return TASK_EXEC_FAIL;
+  }
+```
+
+And second marker is issued when frame is ready for display:
+```cpp
+    {
+      stringstream ss;
+      ss << "End decode for frame with pts " << dec_ctx.pts;
+      NvtxMark display_ready(ss.str().c_str());
+    }
+```
+
+As you see, information about frame PTS (presentation timestamp) is baked into NVTX marker message.\
+So you can get exact info about when frames are submitted to decoding and ready for display. Please note that NVTX markers are drawn to scale according to their duration, hence these two markers are tiny.
+
+E. g. let's see when first frame is submitted in our `SampleDemuxDecode.py` script:

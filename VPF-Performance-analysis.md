@@ -84,4 +84,5 @@ All VPF `Task`s are encapsulated in NVTX markers, so you can inspect each and ev
 Let's take a closer look:
 ![Nsight Systems application timeline - closeup](https://user-images.githubusercontent.com/45193474/139436566-323c2ae7-f1ea-4048-aa55-b4fd9d56705d.png)
 
-You can see fragment of timeline which shows frame demux, decode, NV12 > YUV420 color conversion and DtoH CUDA memcpy.
+You can see fragment of timeline which shows frame demux, decode, NV12 > YUV420 color conversion and DtoH CUDA memcpy.\
+Please note that demuxing is done completely on CPU yet it's shown in application timeline. Same way you can add or modify any of NVTX markers, e. g. add frame PoC to the marker name to measure the latency between frame being submitted to decoder and moment it's ready for display.

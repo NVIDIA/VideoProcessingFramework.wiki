@@ -79,3 +79,9 @@ Make sure you opt-in "Collect CUDA trace" and "Collect NVTX trace" options.
 As you're done collecting profiling samples, you can see the application timeline:
 
 ![Application timeline](https://user-images.githubusercontent.com/45193474/139426977-4aa8bc5d-dbed-40e5-9b05-739182a6a1ce.png)
+
+All VPF `Task`s are encapsulated in NVTX markers, so you can inspect each and every task.\
+Let's take a closer look:
+![Nsight Systems application timeline - closeup](https://user-images.githubusercontent.com/45193474/139427472-74232898-6a7f-46d9-97c7-8f2f23d48312.png)
+
+You can see fragment of timeline which shows frame decode and color conversion.

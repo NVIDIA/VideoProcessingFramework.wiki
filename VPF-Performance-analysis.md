@@ -82,6 +82,6 @@ As you're done collecting profiling samples, you can see the application timelin
 
 All VPF `Task`s are encapsulated in NVTX markers, so you can inspect each and every task.\
 Let's take a closer look:
-![Nsight Systems application timeline - closeup](https://user-images.githubusercontent.com/45193474/139427472-74232898-6a7f-46d9-97c7-8f2f23d48312.png)
+![Nsight Systems application timeline - closeup](https://user-images.githubusercontent.com/45193474/139436566-323c2ae7-f1ea-4048-aa55-b4fd9d56705d.png)
 
-You can see fragment of timeline which shows frame decode and color conversion.
+You can see fragment of timeline which shows frame demux, decode, NV12 > YUV420 color conversion and DtoH CUDA memcpy.

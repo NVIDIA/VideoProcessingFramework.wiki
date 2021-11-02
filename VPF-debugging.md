@@ -8,19 +8,19 @@ Please make sure you have `Debug` VPF build .\
 Build type is set with CMake at configure stage. It's defined by variable `CMAKE_BUILD_TYPE`. Typical values for that are: `Debug`, `Release`, `RelWithDebInfo`.
 
 ### GDB / CGDB
-This requires the least amount of tools: no IDE needed and even no GUI required. You can use this on your headless setups just as well.
-Assuming you have built and installed VPF to `~/Git/VideoProcessingFramework/install/bin`:
+This requires the least amount of tools: no IDE needed and even no GUI required. You can use this on your headless setups just as well.\
+For the sake of brevity, assuming you have built and installed VPF to `~/Git/VideoProcessingFramework/install/bin`.
 
-Run `cgdb` org `gdb --tui` and select your Python interpreter as target application.\
-Because it loads `PyNvCodec` and `PytorchNvCodec` modules as shared libraries, you can put a breakpoint there and debug the C++ code:
+Run `cgdb` org `gdb --tui` and select your Python interpreter as target application, pass path to your script and it's arguments.\
+Because Python interpreter will load `PyNvCodec` and `PytorchNvCodec` modules as shared libraries, you can put a breakpoint there and debug the C++ code.
 
 ```bash
 cgdb --args python3 ./SampleDemuxDecode.py 0 ~/Videos/bbb_sunflower_1080p_30fps_normal.mp4 ./out.yuv
 ```
 
-Now within the `cgdb` debugger, let's set a breakpoint.
-GDB will complain that function is not defined, that happens because TC shared library isn't loaded yet.
-That's not an issue, the breakpoint will become active as soon as TC library is loaded by your Python interpreter:
+Now within the `cgdb` debugger, let's put a breakpoint.\
+GDB will complain that function is not defined, that happens because TC shared library isn't loaded yet.\
+That's not an issue, the breakpoint will become active as soon as TC library is loaded by your Python interpreter.
 ```bash
 (gdb) b FFmpegDemuxer::Demux
 Function "FFmpegDemuxer::Demux" not defined.

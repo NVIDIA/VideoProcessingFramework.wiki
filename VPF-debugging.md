@@ -18,7 +18,9 @@ Because it loads `PyNvCodec` and `PytorchNvCodec` modules as shared libraries, y
 cgdb --args python3 ./SampleDemuxDecode.py 0 ~/Videos/bbb_sunflower_1080p_30fps_normal.mp4 ./out.yuv
 ```
 
-Now within the `cgdb` debugger, let's set a breakpoint:
+Now within the `cgdb` debugger, let's set a breakpoint.
+GDB will complain that function is not defined, that happens because TC shared library isn't loaded yet.
+That's not an issue, the breakpoint will become active as soon as TC library is loaded by your Python interpreter:
 ```bash
 (gdb) b FFmpegDemuxer::Demux
 Function "FFmpegDemuxer::Demux" not defined.

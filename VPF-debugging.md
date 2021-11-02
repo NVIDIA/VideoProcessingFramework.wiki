@@ -7,7 +7,7 @@ You can debug VPF just as any another C++ application or library. There are many
 Please make sure you have `Debug` VPF build .\
 Build type is set with CMake at configure stage. It's defined by variable `CMAKE_BUILD_TYPE`. Typical values for that are: `Debug`, `Release`, `RelWithDebInfo`.
 
-### GDB / CGDB
+## GDB / CGDB
 This requires the least amount of tools: no IDE needed and even no GUI required. You can use this on your headless setups just as well.\
 For the sake of brevity, assuming you have built and installed VPF to `~/Git/VideoProcessingFramework/install/bin`.
 

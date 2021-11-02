@@ -8,7 +8,7 @@ Please make sure you have `Debug` VPF build .\
 Build type is set with CMake at configure stage. It's defined by variable `CMAKE_BUILD_TYPE`. Typical values for that are: `Debug`, `Release`, `RelWithDebInfo`.
 
 ## GDB / CGDB
-This requires the least amount of tools: no IDE needed and even no GUI required. You can use this on your headless setups just as well.\
+This approach requires the least amount of tools: no IDE needed and even no GUI required. You can use this on your headless setups just as well.\
 For the sake of brevity, assuming you have built and installed VPF to `~/Git/VideoProcessingFramework/install/bin`.
 
 Run `cgdb` org `gdb --tui` and select your Python interpreter as target application, pass path to your script and it's arguments.\

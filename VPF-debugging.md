@@ -91,5 +91,5 @@ C++ debugging is also straightforward, please see configuration below:
 }
 ```
 
-Now put a breakpoint in C++ code and start the program:
+Now put a breakpoint in C++ code and start the `SampleDemuxDecodeCpp` debug configuration:
 ![Debugging VPF with Visual Studio Code](https://user-images.githubusercontent.com/45193474/140182043-e0e69c2e-b80a-4bdc-b820-d568b19f4cd2.png)

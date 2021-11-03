@@ -38,34 +38,8 @@ Soon the breakpoint will be hit and you will have a chance to debug C++ part of 
 
 
 ## Visual Studio Code
-VS Code relies extensions for C++ support, so make sure you have C++ extension installed.
-
-To debug Python part of VPF, you may use configuration like one shown below for `SampleDemuxDecode.py`:
-```json
-{
-  "name": "SampleDemuxDecode",
-  "type": "python",
-  "request": "launch",
-  "program": "~/Git/VideoProcessingFramework/install/bin/SampleDemuxDecode.py",
-  "cwd": "~/Git/VideoProcessingFramework/install/bin",
-  "console": "integratedTerminal",
-
-  "args": [
-    "0",
-    "~/Videos/bbb_sunflower_1080p_30fps_normal.mp4",
-    "~/Videos/bbb_sunflower_1080p_30fps_normal.yuv"
-  ],
-
-  "environment": [
-    {
-      "name": "LD_LIBRARY_PATH",
-      "value": "~/Install/ffmpeg-4.3.2/build_x64_release_shared/lib"
-    }
-  ],
-}
-```
-
-C++ debugging is also straightforward, please see configuration below:
+VS Code relies on extensions for C++ support, so make sure you have C++ extension installed.\
+C++ debugging in VS code is pretty straightforward, please see the JSON debug configuration below:
 ```json
 {
   "name": "SampleDemuxDecodeCpp",

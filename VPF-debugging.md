@@ -67,3 +67,9 @@ C++ debugging in VS code is pretty straightforward, please see the JSON debug co
 
 Now put a breakpoint in C++ code and start the `SampleDemuxDecodeCpp` debug configuration:
 ![Debugging VPF with Visual Studio Code](https://user-images.githubusercontent.com/45193474/140182043-e0e69c2e-b80a-4bdc-b820-d568b19f4cd2.png)
+
+### Visual Studio
+You can debug C++ part by setting up Debug Visual Studio configuration:
+![Setting up VPF debug configuration in Visual Studio](https://user-images.githubusercontent.com/45193474/140649540-0cf5bcf6-1e0a-47ca-b9ee-112b284a2eae.png)
+
+The rest is same to that for Visual Studio Code - put a breakpoint int your C++ code and start debugging.

@@ -70,5 +70,5 @@ Now put a breakpoint in C++ code and start the `SampleDemuxDecodeCpp` debug conf
 
 ### Visual Studio
 You can debug C++ part by setting up Debug Visual Studio configuration:
-
+![Setting up VPF debug configuration in Visual Studio](https://user-images.githubusercontent.com/45193474/140649893-1920c6d7-751f-4c21-bc49-acf3a7f8e0bc.png)
 The rest is same to that for Visual Studio Code - put a breakpoint int your C++ code and start debugging.

@@ -1,4 +1,4 @@
-Nvenc produces elementary video stream which can be either opened with players like VLC or it can be put into containers like *.avi, *.mkv and such. 
+Nvenc produces elementary video stream which can be either opened with video player like VLC or it can be put into containers like *.avi, *.mkv and such. 
 
 Process of putting elementary video stream into container is called muxing.\
 VPF doesn't support muxing but it can be done with other Python libraries, e. g. with PyAV.

@@ -1,48 +1,25 @@
 ## Build process is same both for Windows & Linux.
-VPF relies on FFmpeg for bitstream demuxing, Video Codec SDK for multimedia features and CUDA for processing on GPU.\
-Make sure you have latest Nvidia video driver & CUDA SDK installed on your machine. \
 
-### Build procedure details for Windows users:
-1. Install latest Nvidia video driver and CUDA SDK.
+Please see README.md for build instructions. If you're facing any troubles with the installation feel free to open an issue!
 
-2. Download any suitable FFMpeg build or build it from source. Some FFMpeg binary releases may be found at https://github.com/BtbN/FFmpeg-Builds/releases.
+The following steps can help to debug common build problems
 
-3. Download Nvidia Video Codec SDK from https://developer.nvidia.com/nvidia-video-codec-sdk \
-Unzip package e. g. to C:\Install\Video_Codec_SDK_9.1.23
+- Run `pip install . --verbose` in the repository root to get more verbose output about the compilation
+- If `pip install . --verbose` fails, you can use `cmake-gui`/`cmake-gui.exe` on the generated `_skbuild` folder to inspect CMake cache variables. CMake cache variables can be set during a pip build can be passed using the following environment variables: https://scikit-build.readthedocs.io/en/latest/usage.html#environment-variable-configuration
+- If the CUDA Toolkit can't be found, please check that `nvcc`/`nvcc.exe` are in your `$PATH` environment variable
+- If FFmpeg can't be found please check that you specified, please check that you've set `TC_FFMPEG_ROOT` via the environment variable `SKBUILD_CONFIGURE_OPTIONS="-DTC_FFMPEG_ROOT=C:/path/to/your/ffmpeg/installation/ffmpeg/"`. On Linux, `PKG_CONFIG_PATH` environment variable can be used to indicate `pkg-config` (needs to be installed) where FFmpeg is installed (e.g. https://github.com/NVIDIA/VideoProcessingFramework/blob/ec8caf75c341b9f4a125db59676c6742c8b666fd/docker/Dockerfile.gpu#L51). Also check that your FFmpeg installation has the required header and DLL/LIB files on Windows or `*.so` files on Linux. 
 
-4. Install Python for Windows. \
+The following steps can help to debug common problems at runtime
+- If the native extension fails to load, please use `ldd` on Linux or `dumpbin /dependents` in a Visual Studio Native Tools Command Prompt to analyze missing dependencies. Missing shared libraries paths can be added to `PATH` environment variable on Windows and `LD_LOAD_PATH`/`LD_LIBRARY_PATH`on Linux. Note that on Windows, the pip installer will copy required DLLs to the pip install location so that all needed DLLs should be already discoverable by Python. On Linux, this step is not performed. Please make sure that ffmpeg shared libraries are in your `LD_LOAD_PATH`/`LD_LIBRARY_PATH`
 
-5. Clone VPF into e. g. c:\GitHub\VideoProcessingFramework\
+- VPF includes the interface headers of Video Codec SDK 12.0. This implies a certain driver requirement. If you need to use the interface headers of an older Video SDK, please use `TC_VIDEO_CODEC_INTERFACE_DIR` to indicate the location of the alternative interface headers of the older Video Codec SDK.
 
-If you want to generate Pytorch extension, set up corresponding CMake value `GENERATE_PYTORCH_EXTENSION`
+## Building FFmpeg from source
 
-Then generate Visual Studio project with CMake: \
-```cmd
-cd c:\GitHub\VideoProcessingFramework\
-mkdir build
-cd build
-cmake .. ^
-  -G"Visual Studio 15 2017 Win64" ^
-  -DFFMPEG_DIR:PATH="C:/Install/ffmpeg-20191224-287620f-win64-dev" ^
-  -DVIDEO_CODEC_SDK_DIR:PATH="C:/Install/Video_Codec_SDK_9.1.23" ^
-  -DGENERATE_PYTHON_BINDINGS:BOOL="1" ^
-  -DGENERATE_PYTORCH_EXTENSION:BOOL="1" ^
-  -DCMAKE_INSTALL_PREFIX:PATH="C:/GitHub/VideoProcessingFramework"
+Detailed instructions can be found at https://trac.ffmpeg.org/wiki/CompilationGuide.
+
+On Ubuntu, ffmpeg can be configured and compiled using the following to produce shared libraries needed by VPF. On Windows, we recommend either cross-compiling on WSL or downloading binary distributions.
 ```
-
-6. Open Visual Studio project & build the INSTALL target
-
-7. Add path to FFMpeg DLLs from Shared package to PATH or copy them to install folder
-
-8. Run one of the Samples to check that build is fine
-
-### Build procedure details for Linux users:
-
-1. Install latest Nvidia video driver and CUDA SDK.
-
-2. If you wish to build FFMpeg from sources, follow these steps:
-```bash
-cd ~/Git
 git clone https://github.com/FFmpeg/FFmpeg.git
 cd FFmpeg
 
@@ -55,56 +32,4 @@ mkdir -p $(pwd)/build_x64_release_shared
  --enable-shared
  
 make -j -s && make install
-```
-3. VPF user CMake `find_library` to locate ffmpeg which searches default paths (such as e. g. /usr/lib) first and user-provided path second. Make sure you link VPF against desired ffmpeg version.
-
-4. The rest of build procedure is similar to that for Windows.\
-If multiple Python versions are installed across the system, it's better to set `PYTHON_LIBRARY` CMake variable by hand.
-
-```bash
-# Export paths to Video Codec SDK and FFMpeg
-export PATH_TO_SDK=~/Video_Codec_SDK_9.1.23
-export PATH_TO_FFMPEG=~/Git/FFmpeg/build_x64_release_shared
-
-# Clone repo and start building process
-cd ~/Git
-git clone https://github.com/NVIDIA/VideoProcessingFramework.git
-
-# Export path to CUDA compiler (you may need this sometimes if you install drivers from Nvidia site):
-export CUDACXX=/usr/local/cuda/bin/nvcc
-
-# Now the build itself
-cd VideoProcessingFramework
-export INSTALL_PREFIX=$(pwd)/install
-mkdir -p install
-mkdir -p build
-cd build
-
-# If you want to generate Pytorch extension, set up corresponding CMake value GENERATE_PYTORCH_EXTENSION
-cmake .. \
-  -DFFMPEG_DIR:PATH="$PATH_TO_FFMPEG" \
-  -DVIDEO_CODEC_SDK_DIR:PATH="$PATH_TO_SDK" \
-  -DGENERATE_PYTHON_BINDINGS:BOOL="1" \
-  -DGENERATE_PYTORCH_EXTENSION:BOOL="1" \
-  -DCMAKE_INSTALL_PREFIX:PATH="$INSTALL_PREFIX"
-make && make install
-```
-
-Check that CUDA and Video Codec SDK libraries are loaded from those directories, where they were put by driver installer.\
-Otherwise `cuInit()` or `cuvidCtxLockCreate()` may return weird error codes.\
-Your PyNvCodec module may have different name but it's placed inside the install folder:
-```bash
-ldd PyNvCodec.cpython-37m-x86_64-linux-gnu.so
-
-#You shall see that it loads CUDA and Video Codec SDK from e. g.
-/usr/lib64/libcuda.so
-/usr/lib64/libnvcuvid.so
-```
-
-Launch one of samples
-```bash
-cd ~/Git/VideoProcessingFramework/install/bin
-export LD_LIBRARY_PATH=$PATH_TO_FFMPEG/lib:$LD_LIBRARY_PATH
-export LD_LIBRARY_PATH=$(pwd):$LD_LIBRARY_PATH
-python3 ./SampleDecode.py
 ```

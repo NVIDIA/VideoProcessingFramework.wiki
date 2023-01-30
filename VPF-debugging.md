@@ -5,7 +5,7 @@ You can debug VPF just as any another C++ application or library. There are many
 
 ### Prepare in advance
 Please make sure you have `Debug` VPF build .\
-Build type is set with CMake at configure stage. It's defined by variable `CMAKE_BUILD_TYPE`. Typical values for that are: `Debug`, `Release`, `RelWithDebInfo`.
+Build type is set with CMake at configure stage. It's defined by variable `CMAKE_BUILD_TYPE`. Typical values for that are: `Debug`, `Release`, `RelWithDebInfo`. When using pip for VPF installation, you can specify CMake variables as follows https://scikit-build.readthedocs.io/en/latest/usage.html#environment-variable-configuration
 
 ## GDB / CGDB
 This approach requires the least amount of tools: no IDE needed and even no GUI required. You can use this on your headless setups just as well.\

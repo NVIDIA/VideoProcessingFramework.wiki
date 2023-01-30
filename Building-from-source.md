@@ -19,7 +19,8 @@ The following steps can help to debug common problems at runtime
 Detailed instructions can be found at https://trac.ffmpeg.org/wiki/CompilationGuide.
 
 On Ubuntu, ffmpeg can be configured and compiled using the following to produce shared libraries needed by VPF. On Windows, we recommend either cross-compiling on WSL or downloading binary distributions.
-```
+
+```bash
 git clone https://github.com/FFmpeg/FFmpeg.git
 cd FFmpeg
 
@@ -33,3 +34,4 @@ mkdir -p $(pwd)/build_x64_release_shared
  
 make -j -s && make install
 ```
+In order to use the compiled FFmepg for VPF, please make sure the library install location is included in your `LD_LOAD_PATH`/`LD_LIBRARY_PATH`.

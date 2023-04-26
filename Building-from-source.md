@@ -1,6 +1,6 @@
-## Build process is same both for Windows & Linux.
-
-Please see README.md for build instructions. If you're facing any troubles with the installation feel free to open an issue!
+Build process is same both for Windows & Linux.
+## Building VPF from source
+- Please see README.md for build instructions. If you're facing any troubles with the installation feel free to open an issue!
 
 The following steps can help to debug common build problems
 
